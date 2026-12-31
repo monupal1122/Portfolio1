@@ -72,7 +72,7 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="py-24 lg:py-32 relative" ref={ref}>
+    <section id="contact" className="py-16 sm:py-24 lg:py-32 relative" ref={ref}>
       <div className="section-container">
         {/* Section Header */}
         <motion.div
@@ -82,7 +82,7 @@ const ContactSection = () => {
           className="text-center mb-16"
         >
           <span className="section-eyebrow">Get In Touch</span>
-          <h2 className="font-display text-4xl lg:text-5xl font-bold mb-4">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
             Let&apos;s Work <span className="gradient-text">Together</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -99,7 +99,7 @@ const ContactSection = () => {
             transition={{ duration: 0.6, delay: 0.15 }}
             className="lg:col-span-2"
           >
-            <div className="glass-card p-7 sm:p-8 h-full flex flex-col justify-between">
+            <div className="glass-card p-5 sm:p-7 lg:p-8 h-full flex flex-col justify-between">
               <div>
                 <h3 className="font-display text-2xl font-semibold mb-2">
                   Contact Information
@@ -170,7 +170,7 @@ const ContactSection = () => {
             transition={{ duration: 0.6, delay: 0.25 }}
             className="lg:col-span-3"
           >
-            <form onSubmit={handleSubmit} className="glass-card p-7 sm:p-8">
+            <form onSubmit={handleSubmit} className="glass-card p-5 sm:p-7 lg:p-8">
               <h3 className="font-display text-2xl font-semibold mb-6">
                 Send a Message
               </h3>

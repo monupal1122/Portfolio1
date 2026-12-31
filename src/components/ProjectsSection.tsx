@@ -52,7 +52,7 @@ const ProjectCard = ({ project, index, onSelect }: ProjectCardProps) => {
         <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/35 to-transparent opacity-40 group-hover:opacity-95 transition-opacity duration-300" />
 
         {/* Overlay Links */}
-        <div className="absolute inset-0 flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300">
+        <div className="absolute inset-0 flex items-center justify-center gap-3 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 translate-y-0 sm:translate-y-2 sm:group-hover:translate-y-0 transition-all duration-300">
           <a
             href={project.liveUrl}
             target="_blank"
@@ -94,9 +94,9 @@ const ProjectCard = ({ project, index, onSelect }: ProjectCardProps) => {
       </div>
 
       {/* Content */}
-      <div className="p-6 flex flex-col flex-1">
+      <div className="p-5 sm:p-6 flex flex-col flex-1">
         <div className="flex items-start justify-between gap-3 mb-2.5">
-          <h3 className="font-display text-xl font-semibold group-hover:text-primary transition-colors">
+          <h3 className="font-display text-lg sm:text-xl font-semibold group-hover:text-primary transition-colors">
             {project.title}
           </h3>
           <Folder className="w-5 h-5 text-primary/80 flex-shrink-0 mt-0.5 group-hover:text-primary transition-colors" />
@@ -147,17 +147,17 @@ const ProjectsSection = () => {
       : projects.filter((p) => p.category === category).length;
 
   return (
-    <section id="projects" className="py-24 lg:py-32 relative" ref={ref}>
+    <section id="projects" className="py-16 sm:py-24 lg:py-32 relative" ref={ref}>
       <div className="section-container">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          className="text-center mb-10 sm:mb-12"
         >
           <span className="section-eyebrow">My Work</span>
-          <h2 className="font-display text-4xl lg:text-5xl font-bold mb-4">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
             Featured <span className="gradient-text">Projects</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -173,7 +173,7 @@ const ProjectsSection = () => {
           transition={{ duration: 0.5, delay: 0.15 }}
           className="flex justify-center mb-12"
         >
-          <div className="inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-full bg-card/70 border border-border/60 backdrop-blur-md">
+          <div className="inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-2xl sm:rounded-full bg-card/70 border border-border/60 backdrop-blur-md">
             {projectCategories.map((category) => {
               const isActive = activeCategory === category;
               return (
@@ -181,7 +181,7 @@ const ProjectsSection = () => {
                   type="button"
                   key={category}
                   onClick={() => setActiveCategory(category)}
-                  className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200 flex items-center gap-2 ${
+                  className={`relative px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-colors duration-200 flex items-center gap-2 ${
                     isActive
                       ? "text-primary-foreground"
                       : "text-muted-foreground hover:text-foreground"
@@ -217,7 +217,7 @@ const ProjectsSection = () => {
         {/* Projects Grid */}
         <motion.div
           layout
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => (
@@ -241,7 +241,7 @@ const ProjectsSection = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 whileHover={{ y: -6 }}
-                className="group glass-card border-dashed border-primary/35 hover:border-primary/70 p-8 flex flex-col items-center justify-center text-center min-h-[320px] transition-all duration-300"
+                className="group glass-card border-dashed border-primary/35 hover:border-primary/70 p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[240px] sm:min-h-[320px] transition-all duration-300"
               >
                 <div className="w-14 h-14 rounded-2xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary mb-5 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
                   <Plus className="w-7 h-7" />
@@ -281,7 +281,7 @@ const ProjectsSection = () => {
               exit={{ opacity: 0, scale: 0.92, y: 24 }}
               transition={{ type: "spring", stiffness: 320, damping: 28 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto glass-card bg-card/95 border border-primary/30 shadow-2xl"
+              className="relative w-full max-w-2xl max-h-[90dvh] overflow-y-auto glass-card bg-card/95 border border-primary/30 shadow-2xl"
             >
               {/* Modal Image */}
               <div className="relative aspect-video bg-secondary/40 overflow-hidden">
@@ -299,7 +299,7 @@ const ProjectsSection = () => {
                 >
                   <X className="w-4 h-4" />
                 </button>
-                <div className="absolute bottom-4 left-6 flex items-center gap-2">
+                <div className="absolute bottom-3 left-4 right-4 flex flex-wrap items-center gap-2">
                   <span className="px-3 py-1 rounded-full bg-primary text-primary-foreground text-xs font-semibold">
                     {selectedProject.category}
                   </span>
@@ -310,7 +310,7 @@ const ProjectsSection = () => {
               </div>
 
               {/* Modal Body */}
-              <div className="p-6 sm:p-8">
+              <div className="p-5 sm:p-8">
                 <h3 className="font-display text-2xl sm:text-3xl font-bold mb-3">
                   {selectedProject.title}
                 </h3>

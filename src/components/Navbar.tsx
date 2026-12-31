@@ -183,7 +183,7 @@ const Navbar = () => {
               transition={{ duration: 0.25, ease: "easeOut" }}
               className="lg:hidden mt-3"
             >
-              <div className="glass-card p-4 flex flex-col gap-1.5 border border-border/80 bg-card/95">
+              <div className="glass-card p-4 flex flex-col gap-1.5 border border-border/80 bg-card/95 max-h-[calc(100dvh-5.5rem)] overflow-y-auto">
                 {navLinks.map((link, idx) => {
                   const isActive = activeSection === link.href;
                   return (

@@ -281,14 +281,16 @@ const Skills = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.92, y: 20 }}
               transition={{ type: "spring", stiffness: 320, damping: 28 }}
-              className="relative w-full max-w-lg glass-card bg-card/95 p-7 sm:p-8 border border-primary/30 shadow-2xl overflow-hidden"
+              className="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto glass-card bg-card/95 p-5 sm:p-8 border border-primary/30 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Background Glow */}
-              <div
-                className="absolute -top-24 -right-24 w-52 h-52 blur-[90px] opacity-25 rounded-full pointer-events-none"
-                style={{ backgroundColor: selectedSkill.color }}
-              />
+              <div className="absolute inset-0 overflow-hidden rounded-2xl pointer-events-none">
+                <div
+                  className="absolute -top-24 -right-24 w-52 h-52 blur-[90px] opacity-25 rounded-full"
+                  style={{ backgroundColor: selectedSkill.color }}
+                />
+              </div>
 
               <div className="flex justify-between items-start mb-6 relative z-10">
                 <div className="flex items-center gap-4">

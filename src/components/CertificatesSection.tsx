@@ -126,7 +126,7 @@ const CertificatesSection = () => {
               exit={{ opacity: 0, scale: 0.92 }}
               transition={{ type: "spring", stiffness: 320, damping: 28 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full glass-card bg-card/95 border border-primary/30 overflow-hidden shadow-2xl"
+              className="relative max-w-4xl w-full max-h-[90dvh] overflow-y-auto glass-card bg-card/95 border border-primary/30 shadow-2xl"
             >
               <button
                 type="button"

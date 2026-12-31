@@ -121,9 +121,9 @@ const AboutSection = () => {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="about" className="py-24 lg:py-32 relative overflow-hidden" ref={ref}>
+    <section id="about" className="py-16 sm:py-24 lg:py-32 relative overflow-hidden" ref={ref}>
       {/* Subtle Tech Marquee Ribbon */}
-      <div className="mb-20 border-y border-border/50 bg-card/30 backdrop-blur-sm py-4 overflow-hidden select-none">
+      <div className="mb-12 sm:mb-20 border-y border-border/50 bg-card/30 backdrop-blur-sm py-4 overflow-hidden select-none">
         <div className="flex w-max animate-marquee gap-8">
           {[...marqueeTech, ...marqueeTech].map((item, idx) => (
             <div
@@ -146,7 +146,7 @@ const AboutSection = () => {
           className="text-center mb-16"
         >
           <span className="section-eyebrow">Get To Know Me</span>
-          <h2 className="font-display text-4xl lg:text-5xl font-bold mb-4">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
             About <span className="gradient-text">Me</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -163,7 +163,7 @@ const AboutSection = () => {
             transition={{ duration: 0.6, delay: 0.15 }}
             className="flex"
           >
-            <div className="glass-card p-7 sm:p-9 flex flex-col justify-between w-full">
+            <div className="glass-card p-5 sm:p-7 lg:p-9 flex flex-col justify-between w-full">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                   <h3 className="font-display text-2xl font-semibold">
@@ -220,7 +220,7 @@ const AboutSection = () => {
               </div>
 
               {/* Highlights Grid */}
-              <div className="grid grid-cols-2 gap-3.5 mt-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-8">
                 {coreValues.map((item, index) => (
                   <motion.div
                     key={item.title}
@@ -248,7 +248,7 @@ const AboutSection = () => {
             transition={{ duration: 0.6, delay: 0.25 }}
             className="flex"
           >
-            <div className="glass-card p-7 sm:p-9 flex flex-col justify-between w-full">
+            <div className="glass-card p-5 sm:p-7 lg:p-9 flex flex-col justify-between w-full">
               <div>
                 <h3 className="font-display text-2xl font-semibold mb-7">
                   Technical Proficiency
@@ -330,7 +330,7 @@ const AboutSection = () => {
         >
           <div className="text-center mb-12">
             <span className="section-eyebrow">Frontend Developer Edge</span>
-            <h3 className="font-display text-3xl lg:text-4xl font-bold mb-3">
+            <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold mb-3">
               What I Bring to Every Interface
             </h3>
             <p className="text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base">

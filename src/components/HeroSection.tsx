@@ -83,7 +83,7 @@ const HeroSection = () => {
   return (
     <section
       id="home"
-      className="min-h-screen flex flex-col justify-center relative overflow-hidden pt-28 pb-16"
+      className="min-h-[100dvh] flex flex-col justify-center relative overflow-hidden pt-24 sm:pt-28 pb-12 sm:pb-16"
     >
       {/* Ambient Background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -131,7 +131,7 @@ const HeroSection = () => {
 
             <motion.h1
               variants={itemVariants}
-              className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.06] mb-5"
+              className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.06] mb-5"
             >
               Hi, I&apos;m{" "}
               <span className="gradient-text inline-block">
@@ -141,7 +141,7 @@ const HeroSection = () => {
 
             <motion.h2
               variants={itemVariants}
-              className="text-xl sm:text-2xl lg:text-3xl text-muted-foreground mb-6 min-h-[1.6em] flex items-center justify-center lg:justify-start gap-2"
+              className="text-lg sm:text-2xl lg:text-3xl text-muted-foreground mb-6 min-h-[1.6em] flex items-center justify-center lg:justify-start gap-2"
             >
               <span className="text-primary font-mono font-semibold">
                 {displayText}
@@ -239,7 +239,7 @@ const HeroSection = () => {
             transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6 flex items-center justify-center"
           >
-            <div className="relative w-full max-w-[500px] h-[340px] sm:h-[420px] lg:h-[480px]">
+            <div className="relative w-full max-w-[500px] h-[280px] sm:h-[400px] lg:h-[480px]">
               {/* Subtle Radial Stage Glow */}
               <div className="absolute inset-8 bg-gradient-to-tr from-primary/20 via-amber-400/10 to-blue-500/10 rounded-full blur-3xl animate-pulse-slow pointer-events-none" />
 
@@ -255,7 +255,7 @@ const HeroSection = () => {
                   x: { delay: 0.6, duration: 0.5 },
                   y: { duration: 3.6, repeat: Infinity, ease: "easeInOut" },
                 }}
-                className="absolute right-1 sm:right-4 top-6 sm:top-10 glass-card px-3.5 py-2.5 rounded-2xl border-primary/30 flex items-center gap-2.5 shadow-xl pointer-events-none"
+                className="absolute right-1 sm:right-4 top-6 sm:top-10 glass-card px-2.5 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl border-primary/30 flex items-center gap-2.5 shadow-xl pointer-events-none"
               >
                 <div className="w-8 h-8 rounded-xl bg-primary/15 flex items-center justify-center text-primary">
                   <Sparkles className="w-4 h-4" />
@@ -275,7 +275,7 @@ const HeroSection = () => {
                   x: { delay: 0.75, duration: 0.5 },
                   y: { duration: 4.2, repeat: Infinity, ease: "easeInOut" },
                 }}
-                className="absolute left-1 sm:left-4 bottom-8 sm:bottom-12 glass-card px-3.5 py-2.5 rounded-2xl border-primary/30 flex items-center gap-2.5 shadow-xl pointer-events-none"
+                className="absolute left-1 sm:left-4 bottom-8 sm:bottom-12 glass-card px-2.5 py-2 sm:px-3.5 sm:py-2.5 rounded-2xl border-primary/30 flex items-center gap-2.5 shadow-xl pointer-events-none"
               >
                 <div className="w-8 h-8 rounded-xl bg-primary/15 flex items-center justify-center text-primary">
                   <Code2 className="w-4 h-4" />
@@ -309,7 +309,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.65 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 lg:mt-16"
+          className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-12 lg:mt-16"
         >
           {stats.map((stat, index) => (
             <motion.div
@@ -318,9 +318,9 @@ const HeroSection = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.75 + index * 0.08 }}
               whileHover={{ y: -4 }}
-              className="glass-card-hover p-5 text-center"
+              className="glass-card-hover p-4 sm:p-5 text-center"
             >
-              <p className="font-display text-3xl sm:text-4xl font-bold gradient-text mb-1">
+              <p className="font-display text-2xl sm:text-3xl md:text-4xl font-bold gradient-text mb-1">
                 <AnimatedCounter target={stat.value} suffix={stat.suffix} />
               </p>
               <p className="text-xs sm:text-sm text-muted-foreground font-medium">

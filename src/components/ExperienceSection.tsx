@@ -26,7 +26,7 @@ const ExperienceSection = () => {
   return (
     <section
       id="experience"
-      className="py-24 lg:py-32 bg-secondary/15 relative overflow-hidden"
+      className="py-16 sm:py-24 lg:py-32 bg-secondary/15 relative overflow-hidden"
       ref={ref}
     >
       <div className="section-container">
@@ -38,7 +38,7 @@ const ExperienceSection = () => {
           className="text-center mb-16"
         >
           <span className="section-eyebrow">My Journey</span>
-          <h2 className="font-display text-4xl lg:text-5xl font-bold mb-4">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
             Experience &amp; <span className="gradient-text">Education</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
@@ -86,7 +86,7 @@ const ExperienceSection = () => {
                     viewport={{ once: true, margin: "-40px" }}
                     transition={{ duration: 0.45, delay: index * 0.08 }}
                     whileHover={{ x: 4 }}
-                    className="glass-card-hover p-6 relative"
+                    className="glass-card-hover p-4 sm:p-6 relative"
                   >
                     {/* Timeline dot */}
                     <div className="absolute -left-[31px] top-7 w-5 h-5 rounded-full bg-background border-2 border-primary flex items-center justify-center shadow-md shadow-primary/30">
@@ -152,7 +152,7 @@ const ExperienceSection = () => {
                   <motion.div
                     key={edu.degree}
                     whileHover={{ y: -3 }}
-                    className="glass-card-hover p-6"
+                    className="glass-card-hover p-4 sm:p-6"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
                       <h4 className="font-display font-semibold text-lg">
@@ -202,7 +202,7 @@ const ExperienceSection = () => {
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: 0.1 + index * 0.08 }}
-                      className="flex items-start justify-between gap-4 py-4 first:pt-1 last:pb-1 group"
+                      className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-2 sm:gap-4 py-4 first:pt-1 last:pb-1 group"
                     >
                       <div>
                         <p className="font-semibold text-foreground group-hover:text-primary transition-colors">
