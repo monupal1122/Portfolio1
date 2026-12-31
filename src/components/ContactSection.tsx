@@ -1,29 +1,53 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Mail, Phone, MapPin, Send, Github, Linkedin, Twitter } from "lucide-react";
+import { motion, useInView } from "framer-motion";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  Github,
+  Linkedin,
+  Twitter,
+  CheckCircle2,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { profile } from "@/data/portfolioData";
 
 const contactInfo = [
-  { icon: Mail, label: "Email", value: "monupalji1122@gmail.com", href: "monupalji1122@gmail.com" },
-  { icon: Phone, label: "Phone", value: "+91 7589874564", href: "tel:+91 7589874564" },
-  { icon: MapPin, label: "Location", value: "Jalandhar city, Punjab", href: "#" },
+  {
+    icon: Mail,
+    label: "Email",
+    value: profile.email,
+    href: `mailto:${profile.email}`,
+  },
+  {
+    icon: Phone,
+    label: "Phone",
+    value: profile.phone,
+    href: profile.phoneHref,
+  },
+  {
+    icon: MapPin,
+    label: "Location",
+    value: profile.location,
+    href: undefined,
+  },
 ];
 
 const socialLinks = [
-  { icon: Github, href: "https://github.com", label: "GitHub" },
-  { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-  { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
+  { icon: Github, href: profile.github, label: "GitHub" },
+  { icon: Linkedin, href: profile.linkedin, label: "LinkedIn" },
+  { icon: Twitter, href: profile.twitter, label: "Twitter" },
 ];
 
 const ContactSection = () => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
   const { toast } = useToast();
-  
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -34,82 +58,105 @@ const ContactSection = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
+    await new Promise((resolve) => setTimeout(resolve, 900));
+
     toast({
       title: "Message sent!",
       description: "Thank you for reaching out. I'll get back to you soon.",
     });
-    
+
     setFormData({ name: "", email: "", message: "" });
     setIsSubmitting(false);
   };
 
   return (
-    <section id="contact" className="py-24 lg:py-32" ref={ref}>
+    <section id="contact" className="py-24 lg:py-32 relative" ref={ref}>
       <div className="section-container">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <p className="text-primary font-medium mb-2">Get In Touch</p>
-          <h2 className="font-display text-4xl lg:text-5xl font-bold mb-4">Let's Work Together</h2>
+          <span className="section-eyebrow">Get In Touch</span>
+          <h2 className="font-display text-4xl lg:text-5xl font-bold mb-4">
+            Let&apos;s Work <span className="gradient-text">Together</span>
+          </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Have a project in mind? I'd love to hear about it. Send me a message and let's create something amazing together.
+            Looking for a Frontend or Full-Stack Developer for your team or next
+            project? Send a message and let&apos;s build something great.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-5 gap-12">
+        <div className="grid lg:grid-cols-5 gap-8 lg:gap-10">
           {/* Contact Info */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -36 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
             className="lg:col-span-2"
           >
-            <div className="glass-card p-8 h-full">
-              <h3 className="font-display text-2xl font-semibold mb-6">Contact Information</h3>
-              
-              <div className="space-y-6 mb-8">
-                {contactInfo.map((item, index) => (
-                  <motion.a
-                    key={item.label}
-                    href={item.href}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ delay: 0.3 + index * 0.1 }}
-                    className="flex items-center gap-4 group"
-                  >
-                    <div className="w-12 h-12 rounded-lg bg-secondary flex items-center justify-center group-hover:bg-primary transition-colors">
-                      <item.icon className="w-5 h-5 text-primary group-hover:text-primary-foreground transition-colors" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground">{item.label}</p>
-                      <p className="font-medium group-hover:text-primary transition-colors">{item.value}</p>
-                    </div>
-                  </motion.a>
-                ))}
+            <div className="glass-card p-7 sm:p-8 h-full flex flex-col justify-between">
+              <div>
+                <h3 className="font-display text-2xl font-semibold mb-2">
+                  Contact Information
+                </h3>
+                <p className="text-sm text-muted-foreground mb-7 flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                  Open to full-time, internship &amp; freelance work
+                </p>
+
+                <div className="space-y-5 mb-8">
+                  {contactInfo.map((item, index) => {
+                    const Wrapper = item.href ? motion.a : motion.div;
+                    return (
+                      <Wrapper
+                        key={item.label}
+                        href={item.href}
+                        initial={{ opacity: 0, y: 16 }}
+                        animate={isInView ? { opacity: 1, y: 0 } : {}}
+                        transition={{ delay: 0.25 + index * 0.08 }}
+                        whileHover={{ x: 4 }}
+                        className="flex items-center gap-4 group"
+                      >
+                        <div className="w-12 h-12 rounded-xl bg-secondary/80 border border-border/60 flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-colors">
+                          <item.icon className="w-5 h-5 text-primary group-hover:text-primary-foreground transition-colors" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-xs text-muted-foreground">
+                            {item.label}
+                          </p>
+                          <p className="font-medium text-sm sm:text-base group-hover:text-primary transition-colors truncate">
+                            {item.value}
+                          </p>
+                        </div>
+                      </Wrapper>
+                    );
+                  })}
+                </div>
               </div>
 
-              <div className="pt-6 border-t border-border">
-                <p className="text-sm text-muted-foreground mb-4">Follow me on social media</p>
+              <div className="pt-6 border-t border-border/60">
+                <p className="text-xs uppercase tracking-wider text-muted-foreground mb-4">
+                  Connect Online
+                </p>
                 <div className="flex gap-3">
                   {socialLinks.map((social) => (
-                    <a
+                    <motion.a
                       key={social.label}
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all"
+                      whileHover={{ y: -3, scale: 1.08 }}
+                      whileTap={{ scale: 0.95 }}
+                      className="w-10 h-10 rounded-xl bg-secondary/80 border border-border/60 flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-colors"
                       aria-label={social.label}
                     >
                       <social.icon className="w-5 h-5" />
-                    </a>
+                    </motion.a>
                   ))}
                 </div>
               </div>
@@ -118,63 +165,80 @@ const ContactSection = () => {
 
           {/* Contact Form */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: 36 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            transition={{ duration: 0.6, delay: 0.25 }}
             className="lg:col-span-3"
           >
-            <form onSubmit={handleSubmit} className="glass-card p-8">
-              <h3 className="font-display text-2xl font-semibold mb-6">Send a Message</h3>
-              
-              <div className="grid sm:grid-cols-2 gap-6 mb-6">
+            <form onSubmit={handleSubmit} className="glass-card p-7 sm:p-8">
+              <h3 className="font-display text-2xl font-semibold mb-6">
+                Send a Message
+              </h3>
+
+              <div className="grid sm:grid-cols-2 gap-5 mb-5">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium mb-2">
+                  <label
+                    htmlFor="name"
+                    className="block text-sm font-medium mb-2"
+                  >
                     Your Name
                   </label>
                   <Input
                     id="name"
-                    placeholder="John Doe"
+                    placeholder="Alex Sharma"
                     value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, name: e.target.value })
+                    }
                     required
-                    className="bg-secondary border-border"
+                    className="bg-secondary/60 border-border/70 focus-visible:ring-primary/50 rounded-xl h-11"
                   />
                 </div>
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium mb-2">
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-medium mb-2"
+                  >
                     Your Email
                   </label>
                   <Input
                     id="email"
                     type="email"
-                    placeholder="john@example.com"
+                    placeholder="alex@example.com"
                     value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    onChange={(e) =>
+                      setFormData({ ...formData, email: e.target.value })
+                    }
                     required
-                    className="bg-secondary border-border"
+                    className="bg-secondary/60 border-border/70 focus-visible:ring-primary/50 rounded-xl h-11"
                   />
                 </div>
               </div>
 
               <div className="mb-6">
-                <label htmlFor="message" className="block text-sm font-medium mb-2">
+                <label
+                  htmlFor="message"
+                  className="block text-sm font-medium mb-2"
+                >
                   Your Message
                 </label>
                 <Textarea
                   id="message"
-                  placeholder="Tell me about your project..."
+                  placeholder="Tell me about your role, project, or idea..."
                   rows={6}
                   value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, message: e.target.value })
+                  }
                   required
-                  className="bg-secondary border-border resize-none"
+                  className="bg-secondary/60 border-border/70 focus-visible:ring-primary/50 resize-none rounded-xl"
                 />
               </div>
 
-              <Button 
-                type="submit" 
-                size="lg" 
-                className="w-full sm:w-auto glow-effect"
+              <Button
+                type="submit"
+                size="lg"
+                className="w-full sm:w-auto rounded-full px-8 glow-effect font-semibold gap-2"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? (
@@ -182,7 +246,7 @@ const ContactSection = () => {
                 ) : (
                   <>
                     Send Message
-                    <Send className="w-4 h-4 ml-2" />
+                    <Send className="w-4 h-4" />
                   </>
                 )}
               </Button>
